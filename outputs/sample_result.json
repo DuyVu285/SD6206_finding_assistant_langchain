@@ -1,0 +1,21 @@
+{
+  "sample_status": "illustrative_test_fixture_replace_after_real_pdf_is_supplied",
+  "question": "When can I request a refund?",
+  "route": "retrieve",
+  "answer": "Refunds are available within 14 days [page 2].",
+  "finding": {
+    "title": "Refund request may expire",
+    "severity": "medium",
+    "evidence": "Refunds are available within 14 days.",
+    "recommendation": "Submit the request within 14 days."
+  },
+  "validation": {
+    "supported": true,
+    "answer_supported": true,
+    "finding_supported": true,
+    "explanation": "All claims match the supplied test fixture.",
+    "cited_pages": [2]
+  },
+  "retrieved_pages": [2],
+  "search_called": true
+}
