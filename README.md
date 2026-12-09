@@ -1,11 +1,18 @@
 # Assignment 3: LangChain v1 and LangGraph Finding Assistant
 
-This project answers questions from `data/BonBon FAQ.pdf`, retrieves page-aware evidence from a local Chroma index, extracts a structured finding only when justified, and validates whether the answer and finding are grounded in the retrieved passages.
+## BonBon FAQ
 
-It contains both required implementations:
+The [BonBon FAQ](data/BonBon%20FAQ.pdf) is the source document for this assignment. The assistant retrieves passages from the FAQ and cites their page numbers so readers can verify its answers. See the [source document notes](data/README.md) for the PDF’s origin and configuration.
 
-- A LangChain v1 `create_agent` assistant with a `search_document` tool and thread-scoped memory.
-- A custom LangGraph `StateGraph` that classifies, conditionally retrieves, answers, extracts a Pydantic finding, validates grounding, and assembles a final JSON report.
+## Assignment purpose
+
+The assignment is to build a document-grounded Finding Assistant using LangChain v1 and LangGraph. It demonstrates retrieval-augmented generation (RAG), tool calling, short-term conversation memory, structured output, and a workflow that checks whether the retrieved passages support the answer and any finding.
+
+## Our implementation
+
+- **Document retrieval.** We split the FAQ into overlapping chunks, preserve their page numbers, and store their embeddings in a local Chroma index.
+- **LangChain agent.** We use `create_agent` with a `search_document` tool. An in-memory checkpointer uses `thread_id` to give same-thread follow-ups access to prior messages and keep separate threads isolated.
+- **LangGraph workflow.** We use a `StateGraph` to classify requests and retrieve passages for FAQ questions. The graph generates a cited answer, extracts a Pydantic finding when the evidence supports one, checks the answer and finding against the passages, and returns a JSON report. The report states when there is insufficient evidence and drops unsupported findings.
 
 ## Workflow
 
@@ -31,8 +38,6 @@ cp .env.example .env
 ```
 
 Set either OpenAI, Azure OpenAI, or OpenAI-compatible credentials in `.env`. Keep the real file out of Git.
-
-The supplied FAQ is at `data/BonBon FAQ.pdf`. See [`data/README.md`](data/README.md) for its source.
 
 ## Index the FAQ
 
