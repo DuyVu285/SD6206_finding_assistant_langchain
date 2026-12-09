@@ -1,0 +1,25 @@
+{
+  "question": "A malware-infected computer is still online and has a USB drive attached. What risk does the FAQ identify, and what immediate action does it recommend?",
+  "route": "retrieve",
+  "answer": "The FAQ identifies the risk that a malware-infected computer with a USB drive attached can spread the infection further through the external storage device. The immediate recommended action is to isolate the infected computer by disconnecting it from the internet and disconnecting any external storage devices, such as USB drives, to prevent further infection [page 10].",
+  "finding": {
+    "title": "Risk of Malware Spread via USB Drives",
+    "severity": "high",
+    "evidence": "The FAQ explicitly states that if a computer is infected with malware, it should be isolated by disconnecting it from the internet and disconnecting any external storage devices, such as USB drives, to prevent further infection.",
+    "recommendation": "Immediately isolate infected computers by disconnecting them from the internet and removing any external storage devices like USB drives to prevent the malware from spreading further."
+  },
+  "validation": {
+    "supported": true,
+    "answer_supported": true,
+    "finding_supported": true,
+    "explanation": "The FAQ passage on page 10 explicitly states that if a computer is infected with malware, the first step is to isolate the infected computer by disconnecting it from the internet and disconnecting any external storage devices, such as USB drives, to prevent further infection. This directly supports both the answer and the finding provided. There are no invented facts or unsupported claims in the answer or finding.",
+    "cited_pages": [
+      10
+    ]
+  },
+  "retrieved_pages": [
+    6,
+    10
+  ],
+  "search_called": true
+}

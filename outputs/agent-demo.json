@@ -1,0 +1,20 @@
+{
+  "first_turn": {
+    "thread_id": "evidence-agent",
+    "question": "What does the BonBon FAQ recommend if my computer is infected with malware?",
+    "answer": "The BonBon FAQ recommends the following steps if your computer is infected with malware:\n\n1. Isolate the infected computer by disconnecting it from the internet and removing any external storage devices to prevent further infection.\n2. Identify the malware using reputable antivirus or anti-malware software to scan your computer.\n3. Remove the malware by following the instructions provided by your antivirus software, which may involve quarantining or deleting infected files.\n4. Update your operating system and all installed software to patch vulnerabilities.\n5. Change passwords for important accounts if you suspect the malware accessed sensitive information.\n6. If necessary, restore or reinstall the operating system after backing up important data.\n7. Install preventive measures such as reputable antivirus software and enable your computer's built-in firewall to prevent future infections [page 10].",
+    "search_document_calls": 1
+  },
+  "same_thread_follow_up": {
+    "thread_id": "evidence-agent",
+    "question": "What should I do first?",
+    "answer": "The first step you should take if your computer is infected with malware is to isolate the infected computer. This involves disconnecting it from the internet to prevent the malware from communicating with its command and control servers and disconnecting any external storage devices, such as USB drives, to prevent further infection [page 10].",
+    "search_document_calls": 1
+  },
+  "different_thread_same_words": {
+    "thread_id": "evidence-agent-new",
+    "question": "What should I do first?",
+    "answer": "The FAQ suggests prioritizing incidents based on impact and urgency to ensure timely resolution as a first step [page 2]. If you are dealing with malware, the first step is to identify the malware using reputable antivirus or anti-malware software to scan your computer [page 10]. If you are looking to improve computer performance, you might start by freeing up disk space by deleting unnecessary files and programs [page 6]. \n\nIf you have a specific context or task in mind, please provide more details for a more tailored recommendation.",
+    "search_document_calls": 1
+  }
+}

@@ -1,0 +1,17 @@
+routing_decision=no_retrieval
+search_document_called=false
+{
+  "question": "What is the capital of Japan?",
+  "route": "no_retrieval",
+  "answer": "I can answer BonBon FAQ questions. Please ask a question about that FAQ.",
+  "finding": null,
+  "validation": {
+    "supported": true,
+    "answer_supported": true,
+    "finding_supported": true,
+    "explanation": "No FAQ claim or finding was made for the out-of-scope request.",
+    "cited_pages": []
+  },
+  "retrieved_pages": [],
+  "search_called": false
+}

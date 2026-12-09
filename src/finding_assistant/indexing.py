@@ -3,10 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 
 from langchain_chroma import Chroma
-from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from pypdf import PdfReader
 
 from finding_assistant.config import Settings
 
@@ -18,11 +18,22 @@ def load_and_split_pdf(settings: Settings) -> list[Document]:
             f"FAQ PDF not found at {pdf_path}. Add it there or set FAQ_PDF_PATH."
         )
 
-    pages = PyPDFLoader(str(pdf_path)).load()
-    for page in pages:
-        zero_based_page = int(page.metadata.get("page", 0))
-        page.metadata["page_number"] = zero_based_page + 1
-        page.metadata["source"] = pdf_path.name
+    with pdf_path.open("rb") as pdf_file:
+        reader = PdfReader(pdf_file)
+        page_labels = reader.page_labels
+        pages = [
+            Document(
+                page_content=page.extract_text().strip(),
+                metadata={
+                    "source": pdf_path.name,
+                    "page": index,
+                    "page_label": page_labels[index],
+                    "page_number": index + 1,
+                    "total_pages": len(reader.pages),
+                },
+            )
+            for index, page in enumerate(reader.pages)
+        ]
 
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=settings.chunk_size,
